@@ -1,0 +1,37 @@
+# CD 시연용: Argo CD가 이 파일을 보고 서버(k3s)를 맞춘다. 교육용, 진단 사용 불가
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reg-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: reg-api }
+  template:
+    metadata:
+      labels: { app: reg-api }
+    spec:
+      containers:
+      - name: api
+        image: ghcr.io/unisung/cancer-reg-api:fd4f287dcb07fac5a1ea401b6230df35023e4ba3
+        env:
+        - { name: MLFLOW_TRACKING_URI, value: "http://172.31.63.215:5000" }
+        - { name: MODEL_URI, value: "models:/s000-cancer@champion" }
+        ports: [{ containerPort: 8000 }]
+        resources:
+          requests: { cpu: 200m, memory: 384Mi }
+          limits:   { cpu: 500m, memory: 768Mi }
+        readinessProbe:
+          httpGet: { path: /health, port: 8000 }
+          initialDelaySeconds: 20
+          periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reg-api
+spec:
+  type: NodePort
+  selector: { app: reg-api }
+  ports:
+  - { port: 8000, targetPort: 8000, nodePort: 30081 }
