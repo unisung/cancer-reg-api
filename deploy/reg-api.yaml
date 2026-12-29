@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
       - name: api
-        image: ghcr.io/unisung/cancer-reg-api:87e150af02279b751f598c99c3db779f4ad1fbe7
+        image: ghcr.io/unisung/cancer-reg-api:fd4f287dcb07fac5a1ea401b6230df35023e4ba3
         env:
         - { name: MLFLOW_TRACKING_URI, value: "http://172.31.63.215:5000" }
         - { name: MODEL_URI, value: "models:/s000-cancer@champion" }
