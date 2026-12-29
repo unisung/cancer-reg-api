@@ -1,6 +1,6 @@
 # B11 시연·선택 과제: 내 GitHub 저장소의 .github/workflows/ 에 복사해서 사용
 # (저장소 루트에 reg-api의 Dockerfile·requirements.txt·app/ 이 있다고 가정)
-name: build
+named: build
 on:
   push: { branches: [main] }
 permissions: { contents: read, packages: write }
